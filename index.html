@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Calendrier Annuel Animé</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+</head>
+<body>
+    <!-- Particules animées -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Modal pour prévisualisation annuelle -->
+    <div id="annual-preview-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Prévisualisation Calendrier Annuel</h3>
+                <button class="modal-close" id="close-annual-preview">&times;</button>
+            </div>
+            <div id="annual-preview-content">
+                <!-- Contenu généré dynamiquement -->
+            </div>
+            <div class="download-buttons" style="margin-top: 2rem;">
+                <button id="download-annual-png" class="btn download-btn">
+                    <i class="fas fa-download"></i> Télécharger en PNG
+                </button>
+                <button id="download-annual-pdf" class="btn btn-secondary download-btn">
+                    <i class="fas fa-file-pdf"></i> Télécharger en PDF
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                Calendrier Annuel
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#calendrier">Calendrier</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Section Accueil -->
+    <section id="accueil" class="hero">
+        <h1>Calendrier Annuel Personnalisé</h1>
+        <p>Générez et téléchargez des calendriers complets d'une année entière avec des designs animés. Personnalisez et téléchargez votre année en un clic.</p>
+        <a href="#calendrier" class="btn">Créer Mon Calendrier Annuel</a>
+    </section>
+    
+    <!-- Section Calendrier -->
+    <section id="calendrier">
+        <div class="calendar-section">
+            <h2 class="section-title">Générateur de Calendrier Annuel</h2>
+            <div class="calendar-container">
+                <!-- Sélecteur de vue -->
+                <div class="view-selector">
+                    <button id="monthly-view-btn" class="view-btn active">
+                        <i class="fas fa-calendar-day"></i> Vue Mensuelle
+                    </button>
+                    <button id="annual-view-btn" class="view-btn">
+                        <i class="fas fa-calendar-alt"></i> Vue Annuelle
+                    </button>
+                </div>
+                
+                <!-- En-tête calendrier -->
+                <div class="calendar-header">
+                    <h3 id="current-display">Janvier 2023</h3>
+                    <div class="calendar-controls">
+                        <button id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button id="today-btn">Aujourd'hui</button>
+                        <button id="next-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Vue mensuelle -->
+                <div id="monthly-view" class="calendar-monthly">
+                    <!-- Jours de la semaine -->
+                    <div class="calendar-day">Dim</div>
+                    <div class="calendar-day">Lun</div>
+                    <div class="calendar-day">Mar</div>
+                    <div class="calendar-day">Mer</div>
+                    <div class="calendar-day">Jeu</div>
+                    <div class="calendar-day">Ven</div>
+                    <div class="calendar-day">Sam</div>
+                    <!-- Dates générées par JS -->
+                </div>
+                
+                <!-- Vue annuelle -->
+                <div id="annual-view" class="calendar-annual">
+                    <!-- Mois générés par JS -->
+                </div>
+                
+                <!-- Options -->
+                <div class="calendar-options">
+                    <div class="option-group">
+                        <label for="year-select">Année</label>
+                        <select id="year-select"></select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="month-select" id="month-label">Mois</label>
+                        <select id="month-select">
+                            <option value="0">Janvier</option>
+                            <option value="1">Février</option>
+                            <option value="2">Mars</option>
+                            <option value="3">Avril</option>
+                            <option value="4">Mai</option>
+                            <option value="5">Juin</option>
+                            <option value="6">Juillet</option>
+                            <option value="7">Août</option>
+                            <option value="8">Septembre</option>
+                            <option value="9">Octobre</option>
+                            <option value="10">Novembre</option>
+                            <option value="11">Décembre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="theme-select">Thème</label>
+                        <select id="theme-select">
+                            <option value="gradient">Dégradé animé</option>
+                            <option value="blue">Bleu</option>
+                            <option value="green">Vert</option>
+                            <option value="purple">Violet</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Boutons de téléchargement -->
+                <div class="download-buttons">
+                    <button id="download-month-btn" class="btn download-btn">
+                        <i class="fas fa-download"></i> Télécharger le Mois
+                    </button>
+                    <button id="preview-year-btn" class="btn btn-secondary download-btn">
+                        <i class="fas fa-eye"></i> Prévisualiser l'Année
+                    </button>
+                    <button id="download-year-btn" class="btn btn-success download-btn">
+                        <i class="fas fa-calendar-alt"></i> Télécharger l'Année Complète
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section À propos -->
+    <section id="apropos">
+        <div class="content-section">
+            <h2 class="section-title">À Propos de Moi</h2>
+            <div class="about-content">
+                <div class="profile-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="about-text">
+                    <h3>Développeur Web Passionné</h3>
+                    <p>Bonjour! Je suis un développeur web passionné par la création d'expériences numériques uniques. J'ai conçu ce générateur de calendrier annuel pour vous aider à organiser votre année avec style.</p>
+                    <p>Mon objectif est de créer des outils à la fois beaux et fonctionnels, accessibles à tous.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section Contact -->
+    <section id="contact">
+        <div class="content-section">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>contact@calendrier-annuel.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p>+33 1 23 45 67 89</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Adresse</h4>
+                        <p>123 Rue du Calendrier, 75000 Paris</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section Newsletter -->
+    <section id="newsletter">
+        <div class="content-section">
+            <h2 class="section-title">Newsletter</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Abonnez-vous à notre newsletter et partagez vos préoccupations.</p>
+            
+            <form class="newsletter-form" id="newsletter-form">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Votre message</label>
+                    <textarea id="message" required placeholder="Partagez vos questions ou suggestions..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Envoyer</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Calendrier Annuel Animé</h3>
+                <p>Générateur de calendrier annuel personnalisé avec animations.</p>
+            </div>
+            
+            <div>
+                <h3>Liens rapides</h3>
+                <ul style="list-style: none; color: white;">
+                    <li><a href="#accueil" style="color: white; text-decoration: none;">Accueil</a></li>
+                    <li><a href="#calendrier" style="color: white; text-decoration: none;">Calendrier</a></li>
+                    <li><a href="#apropos" style="color: white; text-decoration: none;">À propos</a></li>
+                    <li><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Réseaux sociaux</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2026 Calendrier Annuel Animé. Tous droits réservés.
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
